@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>-</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<h1
+id="connecting-a-vue.js-frontend-to-a-postgresql-database-read-only-reference">Connecting
+a Vue.js Frontend to a PostgreSQL Database (Read-Only Reference)</h1>
+<h2 id="overview-how-modern-web-apps-talk-to-databases">Overview: How
+Modern Web Apps Talk to Databases</h2>
+<p>In Intro to JavaScript, you learned how to fetch data from
+third-party APIs and dynamically update the Document Object Model (DOM).
+When building full-stack applications that read from your own database,
+the architecture adds two key layers:</p>
+<ol type="1">
+<li><strong>Why Browser JavaScript Cannot Connect Directly to
+PostgreSQL:</strong> Code running in a web browser (including Vue.js) is
+publicly visible to anyone who opens Developer Tools. Putting database
+credentials inside frontend code would expose your database to the
+public internet. Furthermore, browsers communicate over HTTP/HTTPS,
+whereas PostgreSQL requires raw TCP connections.</li>
+<li><strong>The Three-Tier Architecture:</strong> To bridge this gap
+safely, applications use a backend API as a middleman:</li>
+</ol>
+<ul>
+<li><strong>Database Layer (PostgreSQL):</strong> Stores structured data
+in tables and executes SQL queries.</li>
+<li><strong>Backend API Layer (Node.js + Express):</strong> Runs on a
+server, holds database credentials securely, queries PostgreSQL, and
+exposes data as JSON over HTTP.</li>
+<li><strong>Frontend Layer (Vue 3):</strong> Runs in the browser, calls
+the API with <code>fetch()</code>, and automatically updates the HTML
+whenever the underlying data changes.</li>
+</ul>
+<hr />
+<h2 id="step-1-set-up-the-postgresql-database">Step 1: Set Up the
+PostgreSQL Database</h2>
+<p>Before writing JavaScript, create a database and populate a sample
+table with read-only records. You can execute these SQL statements in
+<code>psql</code> or a database client like DBeaver:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">DATABASE</span> js_demo;</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>\c js_demo</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> courses (</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> SERIAL <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    code <span class="dt">VARCHAR</span>(<span class="dv">20</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    title <span class="dt">VARCHAR</span>(<span class="dv">100</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    credits <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> courses (code, title, credits) <span class="kw">VALUES</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;CIS 101&#39;</span>, <span class="st">&#39;Intro to JavaScript&#39;</span>, <span class="dv">3</span>),</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;CIS 250&#39;</span>, <span class="st">&#39;Intro to Software Engineering&#39;</span>, <span class="dv">4</span>),</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;CIS 280&#39;</span>, <span class="st">&#39;Applied Artificial Intelligence&#39;</span>, <span class="dv">3</span>);</span></code></pre></div>
+<hr />
+<h2 id="step-2-build-the-read-only-backend-api-node.js-express">Step 2:
+Build the Read-Only Backend API (Node.js + Express)</h2>
+<p>Next, create a lightweight backend service that listens for HTTP
+<code>GET</code> requests, runs a <code>SELECT</code> query against
+PostgreSQL, and returns the rows as JSON.</p>
+<h3 id="initialize-the-project">1. Initialize the Project</h3>
+<p>Open a terminal, create a parent folder for the full-stack project,
+and initialize the <code>api</code> folder:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> vue-postgres-demo</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> vue-postgres-demo</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> api <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> api</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> init <span class="at">-y</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install express pg cors</span></code></pre></div>
+<ul>
+<li><strong><code>express</code>:</strong> A minimal web framework for
+creating HTTP routes in Node.js.</li>
+<li><strong><code>pg</code>:</strong> The official PostgreSQL client
+library for Node.js.</li>
+<li><strong><code>cors</code>:</strong> Middleware enabling CORS so the
+Vue dev server (<code>localhost:5173</code>) can request data from the
+API (<code>localhost:3000</code>).</li>
+</ul>
+<h3 id="enable-es-modules">2. Enable ES Modules</h3>
+<p>Open <code>api/package.json</code> and add
+<code>"type": "module"</code> so you can use standard
+<code>import</code> statements:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;api&quot;</span><span class="fu">,</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;version&quot;</span><span class="fu">:</span> <span class="st">&quot;1.0.0&quot;</span><span class="fu">,</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;module&quot;</span><span class="fu">,</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;dependencies&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;cors&quot;</span><span class="fu">:</span> <span class="st">&quot;^2.8.5&quot;</span><span class="fu">,</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;express&quot;</span><span class="fu">:</span> <span class="st">&quot;^4.21.2&quot;</span><span class="fu">,</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;pg&quot;</span><span class="fu">:</span> <span class="st">&quot;^8.13.1&quot;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<h3 id="write-the-server-code">3. Write the Server Code</h3>
+<p>Create a file named <code>api/server.js</code> and add the following
+code (replace <code>your_postgres_password</code> with your local
+database password):</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> express <span class="im">from</span> <span class="st">&#39;express&#39;</span><span class="op">;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cors <span class="im">from</span> <span class="st">&#39;cors&#39;</span><span class="op">;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pg <span class="im">from</span> <span class="st">&#39;pg&#39;</span><span class="op">;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> app <span class="op">=</span> <span class="fu">express</span>()<span class="op">;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> PORT <span class="op">=</span> <span class="dv">3000</span><span class="op">;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co">// Allow requests from the Vue frontend dev server</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>app<span class="op">.</span><span class="fu">use</span>(<span class="fu">cors</span>())<span class="op">;</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co">// Configure the PostgreSQL connection pool</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> pool <span class="op">=</span> <span class="kw">new</span> pg<span class="op">.</span><span class="fu">Pool</span>({</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">user</span><span class="op">:</span> <span class="st">&#39;postgres&#39;</span><span class="op">,</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">host</span><span class="op">:</span> <span class="st">&#39;localhost&#39;</span><span class="op">,</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">database</span><span class="op">:</span> <span class="st">&#39;js_demo&#39;</span><span class="op">,</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  <span class="dt">password</span><span class="op">:</span> <span class="st">&#39;your_postgres_password&#39;</span><span class="op">,</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  <span class="dt">port</span><span class="op">:</span> <span class="dv">5432</span><span class="op">,</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="co">// Define a read-only GET endpoint</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>app<span class="op">.</span><span class="fu">get</span>(<span class="st">&#39;/api/courses&#39;</span><span class="op">,</span> <span class="kw">async</span> (req<span class="op">,</span> res) <span class="kw">=&gt;</span> {</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>  <span class="cf">try</span> {</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> result <span class="op">=</span> <span class="cf">await</span> pool<span class="op">.</span><span class="fu">query</span>(<span class="st">&#39;SELECT * FROM courses ORDER BY id ASC&#39;</span>)<span class="op">;</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>    res<span class="op">.</span><span class="fu">json</span>(result<span class="op">.</span><span class="at">rows</span>)<span class="op">;</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">catch</span> (err) {</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">error</span>(<span class="st">&#39;Database query error:&#39;</span><span class="op">,</span> err)<span class="op">;</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>    res<span class="op">.</span><span class="fu">status</span>(<span class="dv">500</span>)<span class="op">.</span><span class="fu">json</span>({ <span class="dt">error</span><span class="op">:</span> <span class="st">&#39;Failed to retrieve courses&#39;</span> })<span class="op">;</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>app<span class="op">.</span><span class="fu">listen</span>(PORT<span class="op">,</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="vs">`API running at http://localhost:</span><span class="sc">${</span>PORT<span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
+<h3 id="start-and-verify-the-api">4. Start and Verify the API</h3>
+<p>Run the server from the <code>api</code> directory:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> server.js</span></code></pre></div>
+<p>Open <code>http://localhost:3000/api/courses</code> in your browser.
+You should see the three database rows formatted as a JSON array. Leave
+this terminal running.</p>
+<hr />
+<h2 id="step-3-scaffold-the-vue-3-frontend">Step 3: Scaffold the Vue 3
+Frontend</h2>
+<p>In vanilla JavaScript, rendering database rows requires manually
+selecting a <code>&lt;tbody&gt;</code> element, looping through JSON
+objects, calling <code>document.createElement('tr')</code>, and
+appending nodes. Frontend frameworks like <strong>Vue.js</strong>
+eliminate that manual DOM manipulation through <strong>declarative
+rendering</strong> and <strong>reactivity</strong>.</p>
+<p>Open a <strong>second terminal window</strong>, navigate back to the
+<code>vue-postgres-demo</code> root folder, and create a new Vue 3
+application using Vite:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> vue-postgres-demo</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> create vite@latest frontend <span class="at">--</span> <span class="at">--template</span> vue</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> frontend</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run dev</span></code></pre></div>
+<p>Vite will start a local development server (usually at
+<code>http://localhost:5173</code>).</p>
+<hr />
+<h2 id="step-4-fetch-and-display-the-data-in-vue">Step 4: Fetch and
+Display the Data in Vue</h2>
+<p>Open <code>frontend/src/App.vue</code> and replace its contents with
+the code below. A Single-File Component (<code>.vue</code>) groups a
+component’s JavaScript logic (<code>&lt;script setup&gt;</code>), HTML
+markup (<code>&lt;template&gt;</code>), and CSS styles
+(<code>&lt;style scoped&gt;</code>) in one place.</p>
+<pre class="vue"><code>&lt;script setup&gt;
+import { ref, onMounted } from &#39;vue&#39;;
+
+// Reactive state variables: updating .value automatically updates the HTML
+const courses = ref([]);
+const loading = ref(true);
+const error = ref(null);
+
+async function fetchCourses() {
+  try {
+    const response = await fetch(&#39;http://localhost:3000/api/courses&#39;);
+    if (!response.ok) {
+      throw new Error(`HTTP error! Status: ${response.status}`);
+    }
+    courses.value = await response.json();
+  } catch (err) {
+    error.value = err.message;
+  } finally {
+    loading.value = false;
+  }
+}
+
+// Lifecycle hook: runs automatically once the component is added to the page
+onMounted(() =&gt; {
+  fetchCourses();
+});
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;main class=&quot;container&quot;&gt;
+    &lt;h1&gt;Course Catalog (Live from PostgreSQL)&lt;/h1&gt;
+
+    &lt;!-- Conditional rendering based on reactive state --&gt;
+    &lt;p v-if=&quot;loading&quot;&gt;Loading courses from database...&lt;/p&gt;
+    &lt;p v-else-if=&quot;error&quot; class=&quot;error&quot;&gt;Error: {{ error }}&lt;/p&gt;
+
+    &lt;!-- Loop over the courses array and render one &lt;tr&gt; per record --&gt;
+    &lt;table v-else&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th&gt;ID&lt;/th&gt;
+          &lt;th&gt;Course Code&lt;/th&gt;
+          &lt;th&gt;Title&lt;/th&gt;
+          &lt;th&gt;Credits&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr v-for=&quot;course in courses&quot; :key=&quot;course.id&quot;&gt;
+          &lt;td&gt;{{ course.id }}&lt;/td&gt;
+          &lt;td&gt;&lt;strong&gt;{{ course.code }}&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;{{ course.title }}&lt;/td&gt;
+          &lt;td&gt;{{ course.credits }}&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/main&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+.container {
+  max-width: 700px;
+  margin: 2rem auto;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 0.75rem;
+  text-align: left;
+}
+
+th {
+  background-color: #f4f4f4;
+}
+
+.error {
+  color: #b00020;
+  font-weight: bold;
+}
+&lt;/style&gt;
+</code></pre>
+<hr />
+<h2 id="how-vue-connects-to-what-you-already-know">How Vue Connects to
+What You Already Know</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Vanilla JavaScript Concept</th>
+<th>Vue 3 Equivalent in This Demo</th>
+<th>What It Does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>let courses = [];</code> + manual DOM updates</td>
+<td><code>const courses = ref([]);</code></td>
+<td>Wraps data in a reactive reference so changing
+<code>courses.value</code> automatically re-renders the UI.</td>
+</tr>
+<tr class="even">
+<td><code>fetch(url).then(...)</code> / <code>async</code> &amp;
+<code>await</code></td>
+<td><code>fetch('http://localhost:3000/api/courses')</code></td>
+<td>Uses the exact same browser <code>fetch()</code> API you already
+know to retrieve JSON.</td>
+</tr>
+<tr class="odd">
+<td><code>DOMContentLoaded</code> event listener</td>
+<td><code>onMounted(() =&gt; { ... })</code></td>
+<td>Runs initialization code right after Vue renders the component into
+the DOM.</td>
+</tr>
+<tr class="even">
+<td><code>if / else</code> toggling <code>.hidden</code> classes</td>
+<td><code>v-if</code> / <code>v-else-if</code> /
+<code>v-else</code></td>
+<td>Conditionally adds or removes HTML elements based on
+<code>loading</code> and <code>error</code> states.</td>
+</tr>
+<tr class="odd">
+<td><code>for...of</code> loop + <code>createElement('tr')</code></td>
+<td><code>v-for="course in courses" :key="course.id"</code></td>
+<td>Repeats the <code>&lt;tr&gt;</code> template block once for every
+object in the <code>courses</code> array.</td>
+</tr>
+<tr class="even">
+<td><code>element.textContent = course.title</code></td>
+<td><code>{{ course.title }}</code></td>
+<td>Interpolates JavaScript expressions directly into HTML text
+safely.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="where-to-go-next">Where to Go Next</h2>
+<p>If you want to explore full-stack JavaScript development beyond this
+course, look into these topics next:</p>
+<ul>
+<li><strong>Environment Variables (<code>.env</code>):</strong> Moving
+database passwords out of <code>server.js</code> into a
+<code>.env</code> file using Node’s built-in <code>--env-file</code>
+flag or the <code>dotenv</code> package so secrets are never committed
+to Git.</li>
+<li><strong>Client-Side Filtering &amp; Computed Properties:</strong>
+Using Vue’s <code>computed()</code> function to add a live search bar
+that filters the <code>courses</code> table in memory as you type.</li>
+<li><strong>Full CRUD Operations:</strong> Adding Express
+<code>POST</code>, <code>PUT</code>, and <code>DELETE</code> routes
+paired with Vue forms (<code>v-model</code>) to create, edit, and delete
+database records.</li>
+</ul>
+</body>
+</html>
